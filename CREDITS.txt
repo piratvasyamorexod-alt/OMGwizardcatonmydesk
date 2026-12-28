@@ -1,0 +1,8 @@
+Cute Black Cat by professor_ghost (BlendSwap)
+Source: https://blendswap.com/blend/31593
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptation: original geometry and materials, rig (19 bones), morph to standing pose,
+quadruped walking and turning cycles, separate blue wizard hat with fitted ear openings,
+lighting, and transparent PNG sprite sheets for this desktop application.

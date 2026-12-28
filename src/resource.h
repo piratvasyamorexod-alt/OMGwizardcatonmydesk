@@ -1,0 +1,4 @@
+#define IDR_WALK_RIGHT 101
+#define IDR_WALK_LEFT 102
+#define IDR_TURN 103
+#define IDI_CAT 104
