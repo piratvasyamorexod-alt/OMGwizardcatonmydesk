@@ -87,16 +87,15 @@ struct Atlas {
     }
 };
 struct Assets {
-    Atlas right,left,turn;
+    Atlas right,left;
     explicit Assets(HINSTANCE inst) {
         ComPtr<IWICImagingFactory> f;
         check(CoCreateInstance(CLSID_WICImagingFactory,nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(f.GetAddressOf())));
         right.load(f.Get(),inst,IDR_WALK_RIGHT,walk_frames);
         left.load(f.Get(),inst,IDR_WALK_LEFT,walk_frames);
-        turn.load(f.Get(),inst,IDR_TURN,turn_frames);
     }
-    const Atlas& at(Clip c) const noexcept {return c==Clip::right?right:c==Clip::left?left:turn;}
-    int floor() const noexcept {return std::max({right.bottom,left.bottom,turn.bottom});}
+    const Atlas& at(Clip c) const noexcept {return c==Clip::right?right:left;}
+    int floor() const noexcept {return std::max(right.bottom,left.bottom);}
 };
 
 struct Dib {
@@ -241,9 +240,7 @@ int self_test(HINSTANCE inst){
         Pose f=p.pose();if(f.clip!=Clip::right||f.frame!=i%walk_frames||f.x<10||f.x>1100)return 2;
         p.advance();
     }
-    for(int i=0;i<turn_frames;++i){Pose f=p.pose();if(f.clip!=Clip::turn||f.frame!=i)return 2;p.advance();}
     for(int i=0;i<steps;++i){Pose f=p.pose();if(f.clip!=Clip::left||f.x<10||f.x>1100)return 2;p.advance();}
-    for(int i=0;i<turn_frames;++i){Pose f=p.pose();if(f.clip!=Clip::turn||f.frame!=turn_frames-1-i)return 2;p.advance();}
     return p.pose().clip==Clip::right?0:2;
 }
 }

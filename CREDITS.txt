@@ -1,8 +1,11 @@
+InkCat v2 — original flat cartoon character for OMGwizardcatonmydesk.
+Design: user-directed InkCat concept; model and sprite animations refined by Astra.
+The v0.2.0 executable contains only the supplied InkCat v2 walking artwork.
+
+Legacy v0.1.0 model and turn atlas (preserved in repository history):
 Cute Black Cat by professor_ghost (BlendSwap)
 Source: https://blendswap.com/blend/31593
 License: Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
 
-Adaptation: original geometry and materials, rig (19 bones), morph to standing pose,
-quadruped walking and turning cycles, separate blue wizard hat with fitted ear openings,
-lighting, and transparent PNG sprite sheets for this desktop application.
+Legacy adaptation: rig, animation, separate wizard hat and PNG sprite sheets.

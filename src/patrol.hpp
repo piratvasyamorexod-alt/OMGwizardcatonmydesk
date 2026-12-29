@@ -7,10 +7,9 @@ namespace wizard {
 inline constexpr int frame_size = 224;
 inline constexpr int fps = 30;
 inline constexpr int walk_frames = 36;
-inline constexpr int turn_frames = 18;
-// Root motion derived from Blender's 0.78-unit gait, 67 deg heading and 4.25-unit camera.
-inline constexpr double stride_pixels = 0.78 * 0.920504853452 * frame_size / 4.25;
-enum class Clip { right, left, turn };
+// Astra InkCat v2: 52 px per 36 frames on the 440 px master canvas.
+inline constexpr double stride_pixels = 52.0 * frame_size / 440.0;
+enum class Clip { right, left };
 struct Pose { Clip clip; int frame; double x; };
 
 class Patrol {
@@ -24,26 +23,17 @@ public:
         walk_ticks_ = cycles * walk_frames;
         phase_ = 0;
         rightward_ = true;
-        turning_ = false;
     }
     Pose pose() const noexcept {
-        if (turning_)
-            return {Clip::turn, rightward_ ? phase_ : turn_frames-1-phase_, rightward_ ? right_ : left_};
         const double t = static_cast<double>(phase_) / walk_ticks_;
         return {rightward_ ? Clip::right : Clip::left, phase_ % walk_frames,
                 rightward_ ? left_ + (right_-left_)*t : right_ - (right_-left_)*t};
     }
     void advance() noexcept {
         ++phase_;
-        if (turning_) {
-            if (phase_ == turn_frames) {
-                phase_ = 0;
-                turning_ = false;
-                rightward_ = !rightward_;
-            }
-        } else if (phase_ == walk_ticks_) {
-            turning_ = true;
+        if (phase_ == walk_ticks_) {
             phase_ = 0;
+            rightward_ = !rightward_;
         }
     }
     [[nodiscard]] int walk_ticks() const noexcept { return walk_ticks_; }
@@ -51,7 +41,7 @@ public:
     [[nodiscard]] double right_boundary() const noexcept { return right_; }
 private:
     int phase_ = 0, walk_ticks_ = walk_frames;
-    bool rightward_ = true, turning_ = false;
+    bool rightward_ = true;
     double left_ = 0, right_ = 0;
 };
 }

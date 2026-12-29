@@ -1,11 +1,10 @@
 #include "@CMAKE_CURRENT_SOURCE_DIR@/src/resource.h"
 IDR_WALK_RIGHT RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/assets/walk_right.png"
 IDR_WALK_LEFT RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/assets/walk_left.png"
-IDR_TURN RCDATA "@CMAKE_CURRENT_SOURCE_DIR@/assets/turn.png"
 IDI_CAT ICON "@CMAKE_CURRENT_SOURCE_DIR@/assets/wizardcat.ico"
 1 VERSIONINFO
-FILEVERSION 0,1,0,0
-PRODUCTVERSION 0,1,0,0
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0
 FILEOS 0x40004L
@@ -16,9 +15,9 @@ BEGIN
   BLOCK "040904b0"
   BEGIN
    VALUE "FileDescription", "OMG Wizard Cat\0"
-   VALUE "FileVersion", "0.1.0\0"
+   VALUE "FileVersion", "0.2.0\0"
    VALUE "ProductName", "OMGwizardcatonmydesk\0"
-   VALUE "ProductVersion", "0.1.0\0"
+   VALUE "ProductVersion", "0.2.0\0"
   END
  END
  BLOCK "VarFileInfo"

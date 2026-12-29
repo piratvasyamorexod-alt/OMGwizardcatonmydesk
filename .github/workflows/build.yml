@@ -24,9 +24,9 @@ jobs:
           New-Item -ItemType Directory -Force package | Out-Null
           Copy-Item build/bin/Release/WizardCat.exe package/
           Copy-Item README.md, CREDITS.txt package/
-          Compress-Archive -Path package/* -DestinationPath "WizardCat-0.1.0-windows-${{ matrix.arch }}.zip"
+          Compress-Archive -Path package/* -DestinationPath "WizardCat-0.2.0-windows-${{ matrix.arch }}.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: WizardCat-0.1.0-windows-${{ matrix.arch }}
-          path: WizardCat-0.1.0-windows-${{ matrix.arch }}.zip
+          name: WizardCat-0.2.0-windows-${{ matrix.arch }}
+          path: WizardCat-0.2.0-windows-${{ matrix.arch }}.zip
           if-no-files-found: error
